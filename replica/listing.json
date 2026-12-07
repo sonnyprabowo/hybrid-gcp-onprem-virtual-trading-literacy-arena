@@ -1,0 +1,27 @@
+{
+  "avoid": [
+    "Robinhood",
+    "Bloomberg",
+    "TradingView",
+    "Yahoo Finance",
+    "Nasdaq",
+    "NYSE",
+    "Interactive Brokers",
+    "Charles Schwab",
+    "eToro",
+    "Webull"
+  ],
+  "app_store": {
+    "name": "Virtual Trading Arena",
+    "subtitle": "Paper Markets & AI Coach",
+    "promotional_text": "VRTX-SIM Virtual Trading & AI Literacy Arena on arena.example.com and academy.example.com.",
+    "description": "VRTX-SIM Virtual Trading & AI Literacy Arena provides simulated paper limit-order execution, historical market-crash replay, cohort leaderboards, and interactive financial-literacy coaching in an accessible web and mobile workspace.\n\nKey capabilities:\n- Paper Trading: Submit bounded virtual limit orders on synthetic tickers VRTX-SIM, SOLR-SIM, and ACME with idempotency protection.\n- Crash Replay & Leaderboards: Replay 1987, 2008, and 2020 volatility regimes while tracking cohort rankings on arena.example.com.\n- Academy & Badges: Complete financial-literacy courses, adaptive checkpoints, and achievement badges on academy.example.com.\n- AI Literacy Coach: Ask tokenized educational questions guarded by EU AI Act Article 50 non-advisory disclosures and < 200 ms static hint fallback.\n- Safety & Privacy Controls: Instructor HITL moderation, <= 50 ms AI stop-button console, DSAR export/hard-delete, and full WCAG 2.2 AA dark and light themes.",
+    "keywords": "simulation,literacy,portfolio,leaderboard,replay,academy,coaching,quizzes,badges,accessible",
+    "whats_new": "Added WCAG 2.2 AA dark and light color tokens, aria-live Article 50 coach and stale-cache banners, HITL moderation console, and keyboard tablist navigation."
+  },
+  "google_play": {
+    "title": "Virtual Trading Arena",
+    "short_description": "Simulated paper trading, crash replay, leaderboards, and AI literacy coach.",
+    "full_description": "VRTX-SIM Virtual Trading & AI Literacy Arena is a clean-room educational simulation workspace built for clarity, safety, and accessibility.\n\nExplore:\n- Simulated Paper Trading on synthetic tickers VRTX-SIM, SOLR-SIM, and ACME with zero real-money custody.\n- Sub-Second Cohort Leaderboards and historical crash replay packs.\n- Financial-Literacy Academy courses, quizzes, and badges on academy.example.com.\n- AI Literacy Coach on arena.example.com with Article 50 transparency notices, < 200 ms static hints, and instructor HITL + stop-button controls.\n- WCAG 2.2 AA contrast, keyboard navigation, and DSAR export/deletion controls."
+  }
+}

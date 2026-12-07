@@ -1,0 +1,15 @@
+feature,area,priority,original,clone,notes
+Simulated paper limit-order ticket with idempotency keys,Paper Trading,must,yes,yes,Supports VRTX-SIM SOLR-SIM and ACME with BUY/SELL validation and OCC/idempotency
+Sub-second sorted-set cohort leaderboard,Leaderboard,must,yes,yes,Displays ranked opaque learner tokens and simulated PnL percentages
+Historical market-crash replay selector,Crash Replay,must,yes,yes,Switches between LIVE_SIM 1987_CRASH 2008_GFC and 2020_VOL scenarios
+Interactive academy courses adaptive quizzes and achievement badges,Academy,must,yes,yes,Displays academy.example.com curriculum badges and literacy checkpoints
+Article 50 AI financial-literacy coach with non-advisory disclosure,AI Coach,must,yes,yes,Renders mandatory Article 50 banner and zero-PII tokenization notice
+Instant < 200 ms deterministic static hint fallback on flagged prompts,AI Safety,must,yes,yes,Serves static educational hint with aria-live status notice when flagged or halted
+Instructor MFA-gated HITL moderation approval queue,HITL Queue,must,yes,yes,Requires OIDC MFA gate and rationale before approving or rejecting queued snippets
+Emergency <= 50 ms AI stop-button console with assertive alert,Stop-Button,must,yes,yes,Halts cloud AI dispatch in <= 50 ms without interrupting paper matching or leaderboards
+Regional degraded-cache Redis stale banner,Resilience,must,yes,yes,Shows aria-live polite fallback banner with UTC snapshot timestamp
+Learner DSAR JSON export and cascading hard-delete,DSAR,must,yes,yes,Exports portfolio/badge JSON and cascades hard-delete across stores
+WCAG 2.2 AA dark and light theme palette with focus-visible rings,WCAG 2.2 AA,must,yes,yes,All 40 token pairs meet >=4.5:1 normal or >=3.0:1 UI contrast thresholds
+Full keyboard navigation with skip link and label-in-name toggles,WCAG 2.2 AA,must,yes,yes,Zero keyboard traps across tablist and WCAG 2.5.3 compliant theme/locale toggles
+ICU en-US and +40% pseudo-en localization resilience,Localization,should,yes,yes,Externalized Intl number/currency/date formatting without clipping
+Local companion offline simulator and replay verification suite,Developer Experience,could,yes,yes,Deterministic offline simulator for trading leaderboard and AI failover checks
