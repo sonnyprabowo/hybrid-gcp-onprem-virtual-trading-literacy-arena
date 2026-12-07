@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arena.example.com/contracts/arena-stream-v1.json",
+  "title": "Virtual Trading Arena WebSocket and SSE Stream Frame v1",
+  "description": "Bounded <= 64 KB stream frame for simulated market ticks and leaderboard rank deltas.",
+  "type": "object",
+  "additionalProperties": false,
+  "x-max-frame-bytes": 65536,
+  "required": [
+    "schema_version",
+    "stream_type",
+    "seq_id",
+    "arena",
+    "ticker",
+    "tick",
+    "leaderboard_delta",
+    "stale",
+    "stale_as_of",
+    "ts_utc"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "v1"
+    },
+    "stream_type": {
+      "type": "string",
+      "enum": [
+        "ticker_and_rank_delta",
+        "ticker_only",
+        "rank_delta"
+      ]
+    },
+    "seq_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "arena": {
+      "type": "string",
+      "enum": [
+        "VRTX-SIM",
+        "SOLR-SIM",
+        "ACME"
+      ]
+    },
+    "ticker": {
+      "type": "string",
+      "enum": [
+        "VRTX-SIM",
+        "SOLR-SIM",
+        "ACME"
+      ]
+    },
+    "tick": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "last_bp",
+        "bid_bp",
+        "ask_bp",
+        "volume_delta"
+      ],
+      "properties": {
+        "last_bp": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bid_bp": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ask_bp": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "volume_delta": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "leaderboard_delta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cohort_id",
+        "rank",
+        "pnl_bp"
+      ],
+      "properties": {
+        "cohort_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pnl_bp": {
+          "type": "integer"
+        }
+      }
+    },
+    "stale": {
+      "type": "boolean"
+    },
+    "stale_as_of": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "ts_utc": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

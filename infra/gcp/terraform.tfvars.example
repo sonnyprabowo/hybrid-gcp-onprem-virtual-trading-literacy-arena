@@ -1,0 +1,12 @@
+project_id                = "prj-arena-network-prod"
+billing_account           = "000000-000000-000000"
+environment               = "sandbox"
+primary_region            = "us-central1"
+dr_region                 = "us-east4"
+gcp_asn                   = 65210
+onprem_asn                = 65200
+enable_4_tunnel_full_mesh = false
+deletion_protection       = false
+lock_worm_retention       = false
+monthly_budget_usd        = 50
+github_repository         = "example-org/hybrid-gcp-onprem-virtual-trading-literacy-arena"

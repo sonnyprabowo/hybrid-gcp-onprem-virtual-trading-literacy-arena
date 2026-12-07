@@ -1,0 +1,56 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: paper-matching-engine
+  namespace: virtual-trading-arena
+  annotations:
+    cloud.google.com/neg: '{"ingress": true}'
+  labels:
+    app.kubernetes.io/name: paper-matching-engine
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: paper-matching-engine
+  ports:
+    - name: http
+      port: 8081
+      targetPort: 8081
+      protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tournament-leaderboard
+  namespace: virtual-trading-arena
+  annotations:
+    cloud.google.com/neg: '{"ingress": true}'
+  labels:
+    app.kubernetes.io/name: tournament-leaderboard
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: tournament-leaderboard
+  ports:
+    - name: http
+      port: 8082
+      targetPort: 8082
+      protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-arena-ui
+  namespace: virtual-trading-arena
+  annotations:
+    cloud.google.com/neg: '{"ingress": true}'
+  labels:
+    app.kubernetes.io/name: web-arena-ui
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: web-arena-ui
+  ports:
+    - name: http
+      port: 3000
+      targetPort: 3000
+      protocol: TCP

@@ -1,0 +1,7 @@
+environment               = "sandbox"
+onprem_asn                = 65200
+gcp_asn                   = 65210
+enable_4_tunnel_full_mesh = false
+diode_subnet_cidr         = "10.144.10.0/24"
+pii_vllm_subnet_cidr      = "10.144.20.0/24"
+vllm_endpoint_ip          = "10.144.20.20"

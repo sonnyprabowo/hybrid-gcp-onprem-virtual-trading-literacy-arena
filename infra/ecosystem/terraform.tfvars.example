@@ -1,0 +1,8 @@
+environment                  = "sandbox"
+primary_region               = "us-central1"
+dr_region                    = "us-east4"
+atlas_psc_vip_primary        = "10.74.240.10"
+atlas_psc_vip_dr             = "10.75.240.10"
+confluent_psc_vip_primary    = "10.74.240.20"
+confluent_psc_vip_dr         = "10.75.240.20"
+observability_retention_days = 30

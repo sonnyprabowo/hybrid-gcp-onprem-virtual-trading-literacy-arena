@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arena.example.com/contracts/audit-worm-v1.json",
+  "title": "Zero-PII 36-Month WORM Audit Record v1",
+  "description": "Tamper-evident zero-PII audit record for AI tutor turns, stop-button toggles, and HITL decisions retained for 36 months.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "audit_id",
+    "ts_utc",
+    "actor_role",
+    "opaque_session_token",
+    "event_kind",
+    "prompt_sha256",
+    "model_route",
+    "model_armor_verdict",
+    "circuit_breaker_state",
+    "stop_button_state",
+    "tokens",
+    "cost_step_usd",
+    "raw_pii_present",
+    "retention_months",
+    "retention_until_utc"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "v1"
+    },
+    "audit_id": {
+      "type": "string",
+      "pattern": "^aud-[a-zA-Z0-9_-]+$",
+      "maxLength": 64
+    },
+    "ts_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "actor_role": {
+      "type": "string",
+      "enum": [
+        "PUBLIC_RETAIL_LEARNER",
+        "INSTITUTIONAL_COHORT_LEARNER",
+        "INSTRUCTOR_SAFETY_MODERATOR",
+        "PLATFORM_SRE_OPERATOR"
+      ]
+    },
+    "opaque_session_token": {
+      "type": "string",
+      "pattern": "^tok_[a-zA-Z0-9_-]+$",
+      "maxLength": 64
+    },
+    "event_kind": {
+      "type": "string",
+      "enum": [
+        "AI_TUTOR_TURN",
+        "AI_CIRCUIT_BREAKER_TRIP",
+        "AI_STOP_BUTTON_TOGGLE",
+        "HITL_ESCALATION",
+        "HITL_DECISION",
+        "DSAR_EXPORT",
+        "DSAR_DELETE"
+      ]
+    },
+    "prompt_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "model_route": {
+      "type": "string",
+      "enum": [
+        "VERTEX_AI_PRIMARY",
+        "ONPREM_VLLM",
+        "STATIC_HINT",
+        "NONE"
+      ]
+    },
+    "model_armor_verdict": {
+      "type": "string",
+      "enum": [
+        "ALLOW",
+        "FLAGGED_HITL",
+        "BLOCKED",
+        "BYPASSED_STOP",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "circuit_breaker_state": {
+      "type": "string",
+      "enum": [
+        "CLOSED",
+        "OPEN",
+        "HALF_OPEN"
+      ]
+    },
+    "stop_button_state": {
+      "type": "string",
+      "enum": [
+        "ACTIVE",
+        "HALTED"
+      ]
+    },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input",
+        "output",
+        "reasoning",
+        "cache_hit"
+      ],
+      "properties": {
+        "input": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1500
+        },
+        "output": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 400
+        },
+        "reasoning": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 512
+        },
+        "cache_hit": {
+          "type": "boolean"
+        }
+      }
+    },
+    "cost_step_usd": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.0038
+    },
+    "raw_pii_present": {
+      "type": "boolean",
+      "const": false
+    },
+    "retention_months": {
+      "type": "integer",
+      "const": 36
+    },
+    "retention_until_utc": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

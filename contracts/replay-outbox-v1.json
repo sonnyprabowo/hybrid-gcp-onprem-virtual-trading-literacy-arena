@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arena.example.com/contracts/replay-outbox-v1.json",
+  "title": "Confluent Replay and Outbox Event Envelope v1",
+  "description": "Zero-loss replay and outbox event contract across Private GCP PSC brokers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "topic",
+    "seq_id",
+    "offset",
+    "partition",
+    "idempotency_key",
+    "event_type",
+    "arena",
+    "ticker",
+    "payload",
+    "emitted_utc"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "v1"
+    },
+    "topic": {
+      "type": "string",
+      "pattern": "^arena\\.(replay|outbox)\\.[a-z0-9._-]+\\.v1$",
+      "maxLength": 128
+    },
+    "seq_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "offset": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "partition": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "PAPER_ORDER_SUBMITTED",
+        "PAPER_ORDER_FILLED",
+        "PAPER_ORDER_CANCELLED",
+        "MARKET_TICK_INGESTED",
+        "LEADERBOARD_RECONCILED",
+        "CRASH_REPLAY_CHECKPOINT"
+      ]
+    },
+    "arena": {
+      "type": "string",
+      "enum": [
+        "VRTX-SIM",
+        "SOLR-SIM",
+        "ACME"
+      ]
+    },
+    "ticker": {
+      "type": "string",
+      "enum": [
+        "VRTX-SIM",
+        "SOLR-SIM",
+        "ACME"
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "learner_token",
+        "qty",
+        "fill_price_bp",
+        "version"
+      ],
+      "properties": {
+        "learner_token": {
+          "type": "string",
+          "pattern": "^tok_[a-zA-Z0-9_-]+$",
+          "maxLength": 64
+        },
+        "qty": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fill_price_bp": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "emitted_utc": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,103 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: paper-matching-engine
+  namespace: virtual-trading-arena
+spec:
+  template:
+    spec:
+      containers:
+        - name: paper-matching-engine
+          env:
+            - name: APP_REGION
+              value: "us-central1"
+            - name: ATLAS_PSC_ENDPOINT
+              value: "10.74.240.10:27017"
+            - name: CONFLUENT_PSC_ENDPOINT
+              value: "10.74.240.20:9092"
+            - name: ALLOYDB_HOST
+              value: "10.74.64.10"
+            - name: REDIS_HOST
+              value: "10.74.64.20"
+            - name: PEER_REGION_READINESS_ISOLATED
+              value: "true" 
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tournament-leaderboard
+  namespace: virtual-trading-arena
+spec:
+  template:
+    spec:
+      containers:
+        - name: tournament-leaderboard
+          env:
+            - name: APP_REGION
+              value: "us-central1"
+            - name: ATLAS_PSC_ENDPOINT
+              value: "10.74.240.10:27017"
+            - name: CONFLUENT_PSC_ENDPOINT
+              value: "10.74.240.20:9092"
+            - name: ALLOYDB_HOST
+              value: "10.74.64.10"
+            - name: REDIS_HOST
+              value: "10.74.64.20"
+            - name: PEER_REGION_READINESS_ISOLATED
+              value: "true" 
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-arena-ui
+  namespace: virtual-trading-arena
+spec:
+  template:
+    spec:
+      containers:
+        - name: web-arena-ui
+          env:
+            - name: APP_REGION
+              value: "us-central1"
+            - name: ATLAS_PSC_ENDPOINT
+              value: "10.74.240.10:27017"
+            - name: CONFLUENT_PSC_ENDPOINT
+              value: "10.74.240.20:9092"
+            - name: ALLOYDB_HOST
+              value: "10.74.64.10"
+            - name: REDIS_HOST
+              value: "10.74.64.20"
+            - name: PEER_REGION_READINESS_ISOLATED
+              value: "true" 
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-gcp-private-data-egress
+  namespace: virtual-trading-arena
+  annotations:
+    security.virtual-trading-arena.io/blocked-egress-cidrs: "10.144.10.0/24"
+spec:
+  egress:
+    - to:
+        - ipBlock:
+            cidr: 10.74.64.0/24
+      ports:
+        - protocol: TCP
+          port: 5432
+        - protocol: TCP
+          port: 6379
+    - to:
+        - ipBlock:
+            cidr: 10.74.240.10/32
+      ports:
+        - protocol: TCP
+          port: 27017
+    - to:
+        - ipBlock:
+            cidr: 10.74.240.20/32
+      ports:
+        - protocol: TCP
+          port: 9092
+        - protocol: TCP
+          port: 443
