@@ -1,0 +1,13 @@
+[package]
+name = "paper-matching-engine"
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Deterministic simulated paper limit-order matching engine for synthetic arena tickers."
+
+[dependencies]
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = "symbols"

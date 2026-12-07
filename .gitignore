@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.coverage
+
+# Terraform / OpenTofu
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+
+# Node / Next.js / Playwright
+node_modules/
+app/web-arena-ui/.next/
+app/web-arena-ui/out/
+playwright-report/
+test-results/
+
+# Rust / Go build outputs
+app/paper-matching-engine/target/
+target/
+*.exe
+*.out
+dist-bin/
+
+# Secrets & Environment
+.env
+.env.*
+!.env.example

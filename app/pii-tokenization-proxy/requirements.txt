@@ -1,0 +1,1 @@
+# Pure Python standard-library service (Python >= 3.12); zero unpinned external runtime packages.
