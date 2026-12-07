@@ -167,7 +167,7 @@ jobs:
           terraform_wrapper: false
 
       - name: Install Python test dependencies
-        run: python3 -m pip install --no-cache-dir pytest==8.3.5 fastapi==0.115.12 pydantic==2.10.6 jsonschema==4.23.0 PyYAML==6.0.3 httpx==0.28.1
+        run: python3 -m pip install --no-cache-dir pytest==8.3.5 fastapi==0.115.12 pydantic==2.10.6 jsonschema==4.23.0 PyYAML==6.0.3 httpx==0.28.1 python-dateutil==2.9.0.post0
 
       - name: Run pytest suite
         run: python3 -B -X utf8 -m pytest tests/ -v

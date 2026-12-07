@@ -523,9 +523,9 @@ def test_github_workflows_pinning_permissions_and_wif_security() -> None:
     assert cd_doc.get("env", {}).get("ENABLE_WIF_DEPLOY") == "${{ vars.ENABLE_WIF_DEPLOY }}"
     cd_jobs = cd_doc["jobs"]
     assert "offline-preview-guard" in cd_jobs
-    assert "env.ENABLE_WIF_DEPLOY != 'true'" in cd_jobs["offline-preview-guard"]["if"]
-    assert "env.ENABLE_WIF_DEPLOY == 'true'" in cd_jobs["wif-terraform-deploy"]["if"]
-    assert "env.ENABLE_WIF_DEPLOY == 'true'" in cd_jobs["nightly-sandbox-teardown"]["if"]
+    assert "vars.ENABLE_WIF_DEPLOY != 'true'" in cd_jobs["offline-preview-guard"]["if"]
+    assert "vars.ENABLE_WIF_DEPLOY == 'true'" in cd_jobs["wif-terraform-deploy"]["if"]
+    assert "vars.ENABLE_WIF_DEPLOY == 'true'" in cd_jobs["nightly-sandbox-teardown"]["if"]
 
     assert "workload_identity_provider:" in cd_text
     assert "plan -input=false" in cd_text

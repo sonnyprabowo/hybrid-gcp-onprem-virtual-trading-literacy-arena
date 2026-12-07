@@ -106,8 +106,10 @@ test.describe("Virtual Trading & AI Literacy Arena E2E & WCAG 2.2 AA", () => {
 
     // 8. Locale toggle WCAG 2.5.3 label-in-name
     await localeToggle.click();
-    await expect(localeToggle).toHaveText("pseudo-en");
-    await expect(localeToggle).toHaveAttribute("aria-label", /pseudo-en/);
+    const localeText = (await localeToggle.textContent())?.trim() ?? "";
+    expect(localeText).toContain("pséûdô-én");
+    const localeAriaLabel = (await localeToggle.getAttribute("aria-label")) ?? "";
+    expect(localeAriaLabel).toContain(localeText);
 
     expect(consoleErrors).toEqual([]);
   });
