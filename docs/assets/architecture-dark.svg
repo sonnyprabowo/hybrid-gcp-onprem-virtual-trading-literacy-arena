@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 788" width="960" height="788" role="img" aria-labelledby="architecture-dark-title architecture-dark-desc" id="arch-dark-root">
+  <title id="architecture-dark-title">VRTX-SIM Hybrid Trading &amp; AI Literacy Arena (Dark)</title>
+  <desc id="architecture-dark-desc">Five-plane hybrid cloud architecture connecting pseudonymous Next.js web learners through Cloud Armor edge ingress to dual-region GCP GKE Autopilot and Cloud Run AI Tutor over Private Service Connect to Confluent Kafka and MongoDB Atlas, and across GCP NCC Hub HA VPN to a sovereign on-premises market diode and vLLM failover core.</desc>
+  <defs>
+      <style>#arch-dark-root { color: #f5f5f5; font-family: 'Geist', system-ui, -apple-system, sans-serif; }
+      #arch-dark-root .wrap { max-width: 1000px; margin: 0 auto; overflow-x: auto; }</style>
+    <marker id="arch-dark-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0,1.5 L 9,5 L 0,8.5 z" fill="#bfc0c0"/>
+    </marker>
+    <marker id="arch-dark-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0,1.5 L 9,5 L 0,8.5 z" fill="#f08a59"/>
+    </marker>
+    <marker id="arch-dark-arrow-link" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0,1.5 L 9,5 L 0,8.5 z" fill="#739fdf"/>
+    </marker>
+  </defs>
+
+  <!-- Layer 1: Opaque Paper Canvas -->
+  <rect x="0" y="0" width="960" height="788" fill="#2d3142"/>
+
+  <!-- Layer 2: Plane Zones -->
+  <rect x="32" y="24" width="896" height="132" rx="8" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="0.8" fill-opacity="0.02" stroke-opacity="0.12"/>
+  <rect x="48" y="28" width="160" height="12" rx="2" fill="#2d3142"/>
+  <text x="128" y="37" fill="#949eb2" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.14em">LEARNER &amp; EDGE PLANE</text>
+
+  <rect x="32" y="204" width="896" height="308" rx="8" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="0.8" fill-opacity="0.02" stroke-opacity="0.12"/>
+  <rect x="48" y="208" width="320" height="12" rx="2" fill="#2d3142"/>
+  <text x="208" y="217" fill="#949eb2" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.14em">GCP DUAL-REGION (10.74 / 10.75) &amp; PSC (.240/24)</text>
+
+  <rect x="32" y="560" width="896" height="160" rx="8" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="0.8" fill-opacity="0.02" stroke-opacity="0.12"/>
+  <rect x="48" y="564" width="268" height="12" rx="2" fill="#2d3142"/>
+  <text x="182" y="573" fill="#949eb2" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.14em">HYBRID TRANSIT &amp; SOVEREIGN ON-PREM (10.144/16)</text>
+
+  <!-- Layer 3: Orthogonal Connectors -->
+  <path d="M 432,96 H 528" fill="none" stroke="#739fdf" stroke-width="1.2" marker-end="url(#arch-dark-arrow-link)"/>
+  <path d="M 640,136 V 176 Q 640,184 632,184 H 256 Q 248,184 248,192 V 240" fill="none" stroke="#f08a59" stroke-width="1.2" marker-end="url(#arch-dark-arrow-accent)"/>
+  <path d="M 736,136 V 240" fill="none" stroke="#739fdf" stroke-width="1.2" marker-end="url(#arch-dark-arrow-link)"/>
+  <path d="M 192,328 V 388" fill="none" stroke="#bfc0c0" stroke-width="1.2" marker-end="url(#arch-dark-arrow)"/>
+  <path d="M 368,328 V 352 Q 368,360 376,360 H 440 Q 448,360 448,368 V 388" fill="none" stroke="#739fdf" stroke-width="1.2" marker-end="url(#arch-dark-arrow-link)"/>
+  <path d="M 592,328 V 352 Q 592,360 584,360 H 520 Q 512,360 512,368 V 388" fill="none" stroke="#739fdf" stroke-width="1.2" marker-end="url(#arch-dark-arrow-link)"/>
+  <path d="M 768,328 V 388" fill="none" stroke="#739fdf" stroke-width="1.2" marker-end="url(#arch-dark-arrow-link)"/>
+  <path d="M 336,592 V 328" fill="none" stroke="#f08a59" stroke-width="1.2" marker-end="url(#arch-dark-arrow-accent)"/>
+  <path d="M 624,328 V 528 Q 624,536 616,536 H 408 Q 400,536 400,544 V 592" fill="none" stroke="#bfc0c0" stroke-width="1.0" stroke-dasharray="5,4" marker-end="url(#arch-dark-arrow)"/>
+  <path d="M 528,624 H 432" fill="none" stroke="#f08a59" stroke-width="1.2" marker-end="url(#arch-dark-arrow-accent)"/>
+  <path d="M 432,668 H 528" fill="none" stroke="#bfc0c0" stroke-width="1.0" stroke-dasharray="5,4" marker-end="url(#arch-dark-arrow)"/>
+
+  <!-- Layer 4: Arrow Label Masks & Labels -->
+  <rect x="444" y="76" width="72" height="12" rx="2" fill="#2d3142"/>
+  <text x="480" y="85" fill="#739fdf" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HTTPS / WSS</text>
+
+  <rect x="400" y="164" width="96" height="12" rx="2" fill="#2d3142"/>
+  <text x="448" y="173" fill="#f08a59" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ARENA TRAFFIC</text>
+
+  <rect x="748" y="174" width="84" height="12" rx="2" fill="#2d3142"/>
+  <text x="790" y="183" fill="#739fdf" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">AI TUTOR SSE</text>
+
+  <rect x="96" y="352" width="84" height="12" rx="2" fill="#2d3142"/>
+  <text x="138" y="361" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ALLOYDB / RPO</text>
+
+  <rect x="376" y="340" width="68" height="12" rx="2" fill="#2d3142"/>
+  <text x="410" y="349" fill="#739fdf" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">KAFKA PSC</text>
+
+  <rect x="520" y="340" width="68" height="12" rx="2" fill="#2d3142"/>
+  <text x="554" y="349" fill="#739fdf" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ATLAS PSC</text>
+
+  <rect x="780" y="352" width="88" height="12" rx="2" fill="#2d3142"/>
+  <text x="824" y="361" fill="#739fdf" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">GEMINI ARMOR</text>
+
+  <rect x="240" y="528" width="88" height="12" rx="2" fill="#2d3142"/>
+  <text x="284" y="537" fill="#f08a59" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">MARKET STREAM</text>
+
+  <rect x="470" y="516" width="88" height="12" rx="2" fill="#2d3142"/>
+  <text x="514" y="525" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">DIRECT VPC .48</text>
+
+  <rect x="440" y="604" width="80" height="12" rx="2" fill="#2d3142"/>
+  <text x="480" y="613" fill="#f08a59" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">1-WAY DIODE</text>
+
+  <rect x="438" y="648" width="84" height="12" rx="2" fill="#2d3142"/>
+  <text x="480" y="657" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">VLLM FAILOVER</text>
+
+  <!-- Layer 5: Nodes (Opaque Paper Mask -> Styled Box -> Tag -> Title -> Sublabels) -->
+  <!-- Node 1: Public Learner & Web Arena -->
+  <rect x="64" y="56" width="368" height="80" rx="6" fill="#2d3142"/>
+  <rect x="64" y="56" width="368" height="80" rx="6" fill="#393e53" stroke="#f5f5f5" stroke-width="1.0"/>
+  <rect x="76" y="64" width="60" height="12" rx="2" fill="#393e53" stroke="#949eb2" stroke-width="0.8"/>
+  <text x="106" y="73" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">LEARNER</text>
+  <text x="248" y="96" fill="#f5f5f5" font-size="12" font-family="'Geist', system-ui, -apple-system, sans-serif" font-weight="600" text-anchor="middle">Public Learner &amp; Web Arena</text>
+  <text x="248" y="116" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Retail &amp; Cohort UI · Next.js Web Arena</text>
+
+  <!-- Node 2: Global App LB, CDN & Cloud Armor -->
+  <rect x="528" y="56" width="368" height="80" rx="6" fill="#2d3142"/>
+  <rect x="528" y="56" width="368" height="80" rx="6" fill="#393e53" stroke="#f5f5f5" stroke-width="1.0"/>
+  <rect x="540" y="64" width="48" height="12" rx="2" fill="#393e53" stroke="#949eb2" stroke-width="0.8"/>
+  <text x="564" y="73" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">EDGE</text>
+  <text x="712" y="96" fill="#f5f5f5" font-size="12" font-family="'Geist', system-ui, -apple-system, sans-serif" font-weight="600" text-anchor="middle">Global App LB, CDN &amp; Cloud Armor</text>
+  <text x="712" y="116" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">arena.example.com · 3x5s Edge WAF &amp; Rate Cap</text>
+
+  <!-- Node 3 (Focal #1): GKE Autopilot Trading Core -->
+  <rect x="64" y="240" width="368" height="88" rx="6" fill="#2d3142"/>
+  <rect x="64" y="240" width="368" height="88" rx="6" fill="#f08a59" stroke="#f08a59" stroke-width="1.2" fill-opacity="0.10"/>
+  <rect x="76" y="248" width="56" height="12" rx="2" fill="#2d3142" stroke="#f08a59" stroke-width="0.8"/>
+  <text x="104" y="257" fill="#f08a59" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">CORE</text>
+  <text x="248" y="278" fill="#f5f5f5" font-size="12" font-family="'Geist', system-ui, -apple-system, sans-serif" font-weight="600" text-anchor="middle">GKE Autopilot Trading Core</text>
+  <text x="248" y="298" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Rust Paper Matcher · Go Leaderboard · Next.js UI</text>
+  <text x="248" y="314" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">us-central1 (10.74/16) + us-east4 (10.75/16)</text>
+
+  <!-- Node 4: Cloud Run AI Tutor & Safety -->
+  <rect x="528" y="240" width="368" height="88" rx="6" fill="#2d3142"/>
+  <rect x="528" y="240" width="368" height="88" rx="6" fill="#393e53" stroke="#f5f5f5" stroke-width="1.0"/>
+  <rect x="540" y="248" width="68" height="12" rx="2" fill="#393e53" stroke="#949eb2" stroke-width="0.8"/>
+  <text x="574" y="257" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">AI TUTOR</text>
+  <text x="712" y="278" fill="#f5f5f5" font-size="12" font-family="'Geist', system-ui, -apple-system, sans-serif" font-weight="600" text-anchor="middle">Cloud Run AI Tutor &amp; Safety</text>
+  <text x="712" y="298" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Direct VPC Egress .48/24 · FastAPI Service</text>
+  <text x="712" y="314" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">&lt;=50ms Safety Stop · Streaming SSE</text>
+
+  <!-- Node 5: AlloyDB HA & Memorystore Redis -->
+  <rect x="64" y="388" width="256" height="100" rx="6" fill="#2d3142"/>
+  <rect x="64" y="388" width="256" height="100" rx="6" fill="#393e53" stroke="#f5f5f5" stroke-width="1.0"/>
+  <rect x="76" y="396" width="52" height="12" rx="2" fill="#393e53" stroke="#949eb2" stroke-width="0.8"/>
+  <text x="102" y="405" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">DATA</text>
+  <text x="192" y="432" fill="#f5f5f5" font-size="12" font-family="'Geist', system-ui, -apple-system, sans-serif" font-weight="600" text-anchor="middle">AlloyDB HA &amp; Redis</text>
+  <text x="192" y="452" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">AlloyDB HA (&lt;5s RPO Ledger)</text>
+  <text x="192" y="468" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Memorystore Redis (Leaderboard)</text>
+
+  <!-- Node 6: Private SaaS Plane (GCP PSC) -->
+  <rect x="352" y="388" width="256" height="100" rx="6" fill="#2d3142"/>
+  <rect x="352" y="388" width="256" height="100" rx="6" fill="#393e53" stroke="#f5f5f5" stroke-width="1.0"/>
+  <rect x="364" y="396" width="68" height="12" rx="2" fill="#393e53" stroke="#949eb2" stroke-width="0.8"/>
+  <text x="398" y="405" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">PSC SAAS</text>
+  <text x="480" y="432" fill="#f5f5f5" font-size="12" font-family="'Geist', system-ui, -apple-system, sans-serif" font-weight="600" text-anchor="middle">Private SaaS (GCP PSC)</text>
+  <text x="480" y="452" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Confluent Kafka .240.20 (Replay)</text>
+  <text x="480" y="468" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">MongoDB Atlas .240.10 (Academy)</text>
+
+  <!-- Node 7: Vertex AI Gemini & Model Armor -->
+  <rect x="640" y="388" width="256" height="100" rx="6" fill="#2d3142"/>
+  <rect x="640" y="388" width="256" height="100" rx="6" fill="#393e53" stroke="#f5f5f5" stroke-width="1.0"/>
+  <rect x="652" y="396" width="60" height="12" rx="2" fill="#393e53" stroke="#949eb2" stroke-width="0.8"/>
+  <text x="682" y="405" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">SAFETY</text>
+  <text x="768" y="432" fill="#f5f5f5" font-size="12" font-family="'Geist', system-ui, -apple-system, sans-serif" font-weight="600" text-anchor="middle">Vertex AI &amp; Model Armor</text>
+  <text x="768" y="452" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Gemini (&gt;=95% Turns) · Model Armor</text>
+  <text x="768" y="468" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Gemini Tutor · HITL Review Queue</text>
+
+  <!-- Node 8 (Focal #2): GCP NCC Hub & HA VPN -->
+  <rect x="64" y="592" width="368" height="104" rx="6" fill="#2d3142"/>
+  <rect x="64" y="592" width="368" height="104" rx="6" fill="#f08a59" stroke="#f08a59" stroke-width="1.2" fill-opacity="0.10"/>
+  <rect x="76" y="600" width="64" height="12" rx="2" fill="#2d3142" stroke="#f08a59" stroke-width="0.8"/>
+  <text x="108" y="609" fill="#f08a59" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">TRANSIT</text>
+  <text x="248" y="632" fill="#f5f5f5" font-size="12" font-family="'Geist', system-ui, -apple-system, sans-serif" font-weight="600" text-anchor="middle">GCP NCC Hub &amp; HA VPN</text>
+  <text x="248" y="652" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">ASN 65210 · HA VPN 169.254.65-66/30</text>
+  <text x="248" y="668" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">BGP + BFD 900ms · Dual-Region Spokes</text>
+
+  <!-- Node 9: Sovereign On-Premises Core -->
+  <rect x="528" y="592" width="368" height="104" rx="6" fill="#2d3142"/>
+  <rect x="528" y="592" width="368" height="104" rx="6" fill="#393e53" stroke="#f5f5f5" stroke-width="1.0"/>
+  <rect x="540" y="600" width="68" height="12" rx="2" fill="#393e53" stroke="#949eb2" stroke-width="0.8"/>
+  <text x="574" y="609" fill="#bfc0c0" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">ON-PREM</text>
+  <text x="712" y="632" fill="#f5f5f5" font-size="12" font-family="'Geist', system-ui, -apple-system, sans-serif" font-weight="600" text-anchor="middle">Sovereign On-Premises Core</text>
+  <text x="712" y="652" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">ASN 65200 · Dual FRR · One-Way Diode (DROP)</text>
+  <text x="712" y="668" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Local PII Proxy (0 Egress) · vLLM (&lt;15s)</text>
+
+  <!-- Layer 6: Horizontal Legend Strip -->
+  <line x1="32" y1="740" x2="928" y2="740" stroke="#f5f5f5" stroke-width="0.8" stroke-opacity="0.12"/>
+  <text x="32" y="761" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.14em">LEGEND</text>
+
+  <rect x="112" y="752" width="16" height="12" rx="2" fill="#f08a59" stroke="#f08a59" stroke-width="1.2" fill-opacity="0.10"/>
+  <text x="136" y="761" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Focal Core / Hub</text>
+
+  <line x1="252" y1="758" x2="276" y2="758" stroke="#f08a59" stroke-width="1.2"/>
+  <polygon points="274 755, 280 758, 274 761" fill="#f08a59"/>
+  <text x="288" y="761" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Market / Arena Stream</text>
+
+  <line x1="432" y1="758" x2="456" y2="758" stroke="#739fdf" stroke-width="1.2"/>
+  <polygon points="454 755, 460 758, 454 761" fill="#739fdf"/>
+  <text x="468" y="761" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">HTTPS / PSC API</text>
+
+  <line x1="584" y1="758" x2="608" y2="758" stroke="#bfc0c0" stroke-width="1.0" stroke-dasharray="5,4"/>
+  <polygon points="606 755, 612 758, 606 761" fill="#bfc0c0"/>
+  <text x="620" y="761" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Failover (&lt;15s)</text>
+
+  <rect x="736" y="752" width="16" height="12" rx="2" fill="#393e53" stroke="#f5f5f5" stroke-width="1.0"/>
+  <text x="760" y="761" fill="#bfc0c0" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Plane Service / Store</text>
+</svg>

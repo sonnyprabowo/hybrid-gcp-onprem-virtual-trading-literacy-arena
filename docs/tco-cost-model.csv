@@ -1,0 +1,13 @@
+plane,service,region_or_scope,sizing_assumption,monthly_usd_prod,monthly_usd_offline_ci,monthly_usd_sandbox_cap
+gcp,GKE Autopilot Clusters (gke-arena-usc1 and gke-arena-use4),us-central1 and us-east4,Dual-region Autopilot Zonal pods for paper-matching-engine tournament-leaderboard and web-arena-ui,940.00,0.00,14.00
+gcp,AlloyDB for PostgreSQL HA and Cross-Region Read Pool (alloydb-arena-usc1 and alloydb-arena-use4),us-central1 and us-east4,4 vCPU REGIONAL primary + 4 vCPU secondary + 2 x 2 vCPU read pool with 14d PITR and CMEK,760.00,0.00,10.00
+gcp,Memorystore Redis Clusters and Stop-Button Cache (redis-arena-usc1 redis-arena-use4 redis-stop-usc1),us-central1 and us-east4,Dual-region 3-shard PSC Redis clusters (IAM Auth + TLS) plus 1 GB STANDARD_HA stop-button cache,210.00,0.00,3.00
+gcp,Cloud Run ai-literacy-tutor + Vertex AI Managed LLM and Model Armor,us-central1 and us-east4,Direct VPC Egress (.48.0/24 PRIVATE_RANGES_ONLY) >= 60% prefix caching and <= $380/mo AI coach cap,380.00,0.00,5.00
+gcp,Global External App LB Cloud CDN and Cloud Armor WAF (be-arena-edge),global,EXTERNAL_MANAGED Anycast LB with 3x5s /api/v1/readyz probes CDN caching and anti-bot WAF,165.00,0.00,2.50
+gcp,NCC Hub HA VPN Gateways Cloud Routers and Hybrid WAN Egress (ncc-arena-hub),us-central1 and us-east4,2-tunnel active-active HA VPN (BFD 300ms x 3) and ~600 GB/mo hybrid WAN egress ($55/mo),145.00,0.00,3.50
+gcp,Private Service Connect VIPs and Split-Horizon Cloud DNS,us-central1 and us-east4,4 PSC forwarding rules (10.74/75.240.10 and .20) with allow_psc_global_access and DNSSEC zones,70.00,0.00,1.50
+gcp,GCS Dual-Region 36-Month WORM Audit BigQuery KMS CMEK and FinOps Budgets,US (us-central1 and us-east4),36-month Bucket Lock WORM 30d BigQuery telemetry TTL 90d KMS CMEK rotation and $10/$25/$50 budgets,130.00,0.00,2.00
+ecosystem,MongoDB Atlas Private PSC (atlas-arena-prod),us-central1 and us-east4,Dedicated REPLICASET with TLS 1.3 CMEK continuous backup 30d HITL TTL and zero public allowlists,380.00,0.00,4.00
+ecosystem,Confluent Cloud / Kafka Private PSC and Cluster Linking (confluent-arena-prod),us-central1 and us-east4,MULTI_ZONE Cluster Linking replay/outbox bus via PSC (9092/443) with zero public allowlists,320.00,0.00,4.50
+ecosystem,OSS Grafana LGTM Stack (Mimir Loki Tempo Alloy),gke-observability,In-cluster Helm observability with zero-PII scrubbing and 30d (720h) hard telemetry TTL,120.00,0.00,0.00
+onprem,Sovereign On-Prem FRR BGP+BFD One-Way Diode Local PII Proxy and vLLM GPU,onprem-colocation (10.144.0.0/16),Dual FRR (ASN 65200) unidirectional VRTX-SIM diode 0-PII-egress proxy and <= 5% vLLM fallback (sunk hardware),0.00,0.00,0.00

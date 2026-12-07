@@ -1,0 +1,11 @@
+{
+  "name": "Virtual Trading Literacy Arena",
+  "short_name": "Trading Arena",
+  "description": "Accessible virtual paper trading on VRTX-SIM, SOLR-SIM, and ACME with AI literacy coaching and HITL safety console.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#0d1117",
+  "background_color": "#0d1117",
+  "icons": []
+}

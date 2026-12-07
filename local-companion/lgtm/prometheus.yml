@@ -1,0 +1,32 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: paper-matching-engine
+    static_configs:
+      - targets: ["paper-matching-engine:8080"]
+    metric_relabel_configs:
+      - action: labeldrop
+        regex: "(student_name|national_id|account_ref|email|raw_prompt|authorization)"
+
+  - job_name: tournament-leaderboard
+    static_configs:
+      - targets: ["tournament-leaderboard:8082"]
+    metric_relabel_configs:
+      - action: labeldrop
+        regex: "(student_name|national_id|account_ref|email|raw_prompt|authorization)"
+
+  - job_name: ai-literacy-tutor
+    static_configs:
+      - targets: ["ai-literacy-tutor:8080"]
+    metric_relabel_configs:
+      - action: labeldrop
+        regex: "(student_name|national_id|account_ref|email|raw_prompt|authorization)"
+
+  - job_name: mock-vllm
+    static_configs:
+      - targets: ["mock-vllm:8000"]
+    metric_relabel_configs:
+      - action: labeldrop
+        regex: "(student_name|national_id|account_ref|email|raw_prompt|authorization)"

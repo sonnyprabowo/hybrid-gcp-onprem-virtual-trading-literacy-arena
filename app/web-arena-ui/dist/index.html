@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0d1117" />
+  <title>Virtual Trading &amp; AI Financial-Literacy Arena</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg: #0d1117;
+      --fg: #f0f6fc;
+      --fg-muted: #c9d1d9;
+      --surface: #161b22;
+      --surface-alt: #21262d;
+      --border: #30363d;
+      --accent: #58a6ff;
+      --accent-fg: #0d1117;
+      --positive: #3fb950;
+      --negative: #ff7b72;
+      --danger-bg: #991b1b;
+      --danger-fg: #ffffff;
+      --warn-bg: #2b2100;
+      --warn-fg: #f0f6fc;
+      --warn-border: #d29922;
+      --focus-ring: #79c0ff;
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f5f5;
+      --fg: #111827;
+      --fg-muted: #374151;
+      --surface: #ffffff;
+      --surface-alt: #e5e7eb;
+      --border: #6b7280;
+      --accent: #1d4ed8;
+      --accent-fg: #ffffff;
+      --positive: #15803d;
+      --negative: #b91c1c;
+      --danger-bg: #991b1b;
+      --danger-fg: #ffffff;
+      --warn-bg: #fef3c7;
+      --warn-fg: #111827;
+      --warn-border: #b45309;
+      --focus-ring: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--fg);
+      line-height: 1.5;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      padding: 0.75rem 1rem;
+      background: var(--accent);
+      color: var(--accent-fg);
+      font-weight: 700;
+      z-index: 100;
+      text-decoration: none;
+      border-radius: 0.375rem;
+    }
+
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .header-card,
+    .panel,
+    .notice-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.625rem;
+      padding: 1rem;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .subtitle {
+      color: var(--fg-muted);
+      margin: 0.25rem 0 0;
+    }
+
+    .toolbar,
+    .nav-tabs,
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      min-height: 44px;
+      min-width: 44px;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.875rem;
+    }
+
+    button {
+      cursor: pointer;
+      background: var(--surface-alt);
+      color: var(--fg);
+      font-weight: 600;
+    }
+
+    button[aria-selected="true"],
+    button.primary {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
+
+    button.stop-btn {
+      background: var(--danger-bg);
+      color: var(--danger-fg);
+      border-color: var(--danger-bg);
+    }
+
+    input,
+    select,
+    textarea {
+      background: var(--bg);
+      color: var(--fg);
+    }
+
+    .stale-banner {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      border: 2px solid var(--warn-border);
+      border-radius: 0.625rem;
+      padding: 0.875rem 1rem;
+    }
+
+    .assertive-banner {
+      background: var(--danger-bg);
+      color: var(--danger-fg);
+      border-radius: 0.5rem;
+      padding: 0.75rem 1rem;
+      font-weight: 600;
+    }
+
+    .status-live {
+      min-height: 1.5rem;
+      color: var(--fg-muted);
+    }
+
+    .grid-list {
+      display: grid;
+      gap: 0.625rem;
+      margin-top: 0.75rem;
+    }
+
+    .row-card {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: var(--surface-alt);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 0.625rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pos { color: var(--positive); font-weight: 700; }
+    .neg { color: var(--negative); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" id="skip-link">Skip to main workspace</a>
+  <div class="shell">
+    <header class="header-card">
+      <div class="header-top">
+        <div>
+          <h1 id="app-title" style="margin:0;font-size:1.5rem;">Virtual Trading &amp; AI Financial-Literacy Arena</h1>
+          <p id="app-subtitle" class="subtitle"></p>
+          <p id="app-domain-badge" class="subtitle"></p>
+        </div>
+        <div class="toolbar">
+          <button type="button" id="theme-toggle" aria-label="Dark - Switch color theme">Dark</button>
+          <button type="button" id="locale-toggle" aria-label="en-US - Switch interface locale">en-US</button>
+          <button type="button" id="stale-toggle">Simulate Stale Redis Cache</button>
+        </div>
+      </div>
+    </header>
+
+    <section id="stale-banner" class="stale-banner" role="status" aria-live="polite" hidden>
+      <strong id="stale-title">Regional Redis cache fallback active</strong>
+      <p id="stale-message" style="margin:0.25rem 0 0;"></p>
+    </section>
+
+    <nav id="primary-nav" aria-label="Arena primary navigation">
+      <div class="nav-tabs" role="tablist" aria-label="Arena primary navigation">
+        <button type="button" role="tab" id="tab-trading" aria-selected="true" data-tab="trading">Paper Trading</button>
+        <button type="button" role="tab" id="tab-leaderboard" aria-selected="false" data-tab="leaderboard">Leaderboard</button>
+        <button type="button" role="tab" id="tab-academy" aria-selected="false" data-tab="academy">Academy &amp; DSAR</button>
+        <button type="button" role="tab" id="tab-coach" aria-selected="false" data-tab="coach">AI Coach</button>
+        <button type="button" role="tab" id="tab-moderator" aria-selected="false" data-tab="moderator">Instructor HITL &amp; AI Stop</button>
+      </div>
+    </nav>
+
+    <div id="status-live" class="status-live" role="status" aria-live="polite"></div>
+    <div id="stop-assertive-live" class="assertive-banner" role="alert" aria-live="assertive" hidden></div>
+
+    <main id="main-content" tabindex="-1" aria-label="Virtual trading and AI literacy arena workspace">
+      <section class="panel" id="panel-view"></section>
+    </main>
+  </div>
+  <script src="./app.bundle.js" defer></script>
+</body>
+</html>

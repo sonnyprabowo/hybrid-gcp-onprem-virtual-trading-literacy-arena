@@ -1,0 +1,256 @@
+services:
+  frr:
+    image: quay.io/frrouting/frr:10.2.1@sha256:f432bceabf8badd1a4216fa760fdee8180b307b606b268dce479284d4fd6c5ca
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - SYS_ADMIN
+    volumes:
+      - ./frr/frr.conf:/etc/frr/frr.conf:ro
+      - ./frr/daemons:/etc/frr/daemons:ro
+    networks:
+      onprem_net:
+        ipv4_address: 10.144.1.2
+    healthcheck:
+      test: ["CMD", "vtysh", "-c", "show bgp summary"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  redpanda:
+    image: docker.redpanda.com/redpandadata/redpanda:v24.2.9@sha256:d01f581ac1e7671b5949f6439c206db04f39426527b9d7ab2b1575ce3e0ac99d
+    command:
+      - redpanda
+      - start
+      - --overprovisioned
+      - --smp=1
+      - --memory=512M
+      - --reserve-memory=0M
+      - --node-id=0
+      - --check=false
+      - --kafka-addr=internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr=internal://redpanda:9092,external://127.0.0.1:19092
+    ports:
+      - "19092:19092"
+    networks:
+      - gcp_sim_net
+    healthcheck:
+      test: ["CMD", "rpk", "cluster", "info"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  mongodb:
+    image: mongo:8.0.4@sha256:6998edd506f989d2754ee00cc668bcab519088a5f19a8e4345a1f6f0c57ecda3
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: arena
+    networks:
+      - gcp_sim_net
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  postgres:
+    image: postgres:16.6-alpine@sha256:176f2e8865ca462791544d9ddfa102a47c4ed10b1e669077ded5839e03f2bc0e
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: arena
+      POSTGRES_DB: arena
+      POSTGRES_PASSWORD: ${ARENA_PG_PASSWORD:-arena_local_dev}
+    networks:
+      - gcp_sim_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U arena"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7.4.1-alpine@sha256:57a67278935aafe86c9b2555321c49db183aca85df0a22310a1e07d3d34ef56c
+    ports:
+      - "6379:6379"
+    networks:
+      - gcp_sim_net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  prometheus:
+    image: prom/prometheus:v2.55.1@sha256:6cf155a3aee6e965513f949357de9d78c8305c4ffa63638ecf8163380457cc7f
+    user: "65534:65534"
+    tmpfs:
+      - "/prometheus:uid=65534,gid=65534,mode=0755"
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=30d
+    volumes:
+      - ./lgtm/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    networks:
+      - gcp_sim_net
+    healthcheck:
+      test: ["CMD", "/bin/prometheus", "--version"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  loki:
+    image: grafana/loki:3.2.1@sha256:f2f9f2d5fb6212201bf17287409b862ed5a0091f4ccf945fcf77566667e2d028
+    command: ["-config.file=/etc/loki/local-config.yaml"]
+    volumes:
+      - ./lgtm/loki-config.yaml:/etc/loki/local-config.yaml:ro
+    ports:
+      - "3100:3100"
+    networks:
+      - gcp_sim_net
+    healthcheck:
+      test: ["CMD", "/usr/bin/loki", "-version"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  tempo:
+    image: grafana/tempo:2.6.1@sha256:92877e098d62b2dd27c3061ca65f53fa4f1979785be23c7591e18bf6ca6468e0
+    command: ["-config.file=/etc/tempo/tempo.yaml"]
+    volumes:
+      - ./lgtm/tempo-config.yaml:/etc/tempo/tempo.yaml:ro
+    ports:
+      - "3200:3200"
+      - "4317:4317"
+    networks:
+      - gcp_sim_net
+    healthcheck:
+      test: ["CMD", "/tempo", "-version"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  grafana:
+    image: grafana/grafana:11.3.1@sha256:f89bcba2f9ceb1f6e79ef1872bd3ab7a653fa0065e635d61827178633b90e8d6
+    ports:
+      - "3000:3000"
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+    depends_on:
+      prometheus:
+        condition: service_healthy
+      loki:
+        condition: service_healthy
+      tempo:
+        condition: service_healthy
+    networks:
+      - gcp_sim_net
+    healthcheck:
+      test: ["CMD", "grafana", "cli", "--version"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  mock-vllm:
+    build:
+      context: ./mock-vllm
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    networks:
+      onprem_net:
+        ipv4_address: 10.144.20.20
+      gcp_sim_net: {}
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  pii-tokenization-proxy:
+    build:
+      context: ../app/pii-tokenization-proxy
+    command: ["python3", "-B", "-X", "utf8", "main.py"]
+    ports:
+      - "8090:8090"
+    networks:
+      onprem_net:
+        ipv4_address: 10.144.20.10
+      gcp_sim_net: {}
+
+  ai-literacy-tutor:
+    build:
+      context: ../app/ai-literacy-tutor
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      ONPREM_VLLM_ENDPOINT: http://mock-vllm:8000/v1
+      REDIS_ADDR: redis:6379
+      MONGO_ADDR: mongodb:27017
+    depends_on:
+      mock-vllm:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - gcp_sim_net
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/v1/healthz')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  paper-matching-engine:
+    build:
+      context: ../app/paper-matching-engine
+      dockerfile: Dockerfile
+    ports:
+      - "8081:8080"
+    environment:
+      BIND_ADDR: 0.0.0.0:8080
+      ARENA_REGION: us-central1
+      DATABASE_URL: postgres://arena:${ARENA_PG_PASSWORD:-arena_local_dev}@postgres:5432/arena
+      KAFKA_BROKERS: redpanda:9092
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redpanda:
+        condition: service_healthy
+    networks:
+      - gcp_sim_net
+
+  tournament-leaderboard:
+    build:
+      context: ../app/tournament-leaderboard
+      dockerfile: Dockerfile
+    ports:
+      - "8082:8082"
+    environment:
+      REDIS_ADDR: redis:6379
+      KAFKA_BROKERS: redpanda:9092
+      ARENA_REGION: us-central1
+    depends_on:
+      redis:
+        condition: service_healthy
+      redpanda:
+        condition: service_healthy
+    networks:
+      - gcp_sim_net
+
+networks:
+  gcp_sim_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.74.48.0/24
+  onprem_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.144.0.0/16

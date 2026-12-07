@@ -1,0 +1,20 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: vrtx-sim-local-arena
+networking:
+  podSubnet: "10.74.0.0/16"
+  serviceSubnet: "10.75.0.0/16"
+nodes:
+  - role: control-plane
+    labels:
+      arena.example.com/plane: control
+  - role: worker
+    labels:
+      topology.kubernetes.io/region: us-central1
+      topology.kubernetes.io/zone: us-central1-a
+      arena.example.com/plane: primary
+  - role: worker
+    labels:
+      topology.kubernetes.io/region: us-east4
+      topology.kubernetes.io/zone: us-east4-a
+      arena.example.com/plane: dr
